@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB Art · Silkscreen Halftone</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body><main>
+<header class="topbar"><h1>PCB Art</h1></header>
+<div class="layout">
+<aside aria-label="Settings">
+<label class="upload" id="upload">
+<span>Drop an image here or choose a file</span>
+<input type="file" id="file" accept="image/*">
+</label>
+<div class="fields">
+<label>Board width, mm<input id="width" type="number" min="3" max="600" step="0.1" value="70"></label>
+<label>Board height, mm<input id="height" type="number" min="3" max="600" step="0.1" value="35"></label>
+<div class="slider"><label for="margin">Margin</label><input id="marginValue" type="number" aria-label="Margin mm, exact value" min="0" max="300" step="0.05" value="0.5"><input id="margin" type="range" min="0" max="100" step="1"></div>
+<div class="slider"><label for="min">Min. diameter</label><input id="minValue" type="number" aria-label="Min. diameter mm, exact value" min="0" max="10" step="0.01" value="0.15"><input id="min" type="range" min="0" max="100" step="1"></div>
+<div class="slider"><label for="max">Max. diameter</label><input id="maxValue" type="number" aria-label="Max. diameter mm, exact value" min="0.15" max="10" step="0.01" value="0.30"><input id="max" type="range" min="0" max="100" step="1"></div>
+<div class="slider"><label for="gap">Dot gap</label><input id="gapValue" type="number" aria-label="Dot gap mm, exact value" min="0" max="1" step="0.01" value="0.15"><input id="gap" type="range" min="0" max="100" step="1"></div>
+<div class="slider"><label for="gamma">Gamma</label><input id="gammaValue" type="number" aria-label="Gamma, exact value" min="0.2" max="4" step="0.05" value="1"><input id="gamma" type="range" min="0" max="100" step="1"></div>
+<div class="slider"><label for="cutoff">Background cutoff</label><input id="cutoffValue" type="number" aria-label="Background cutoff %, exact value" min="0" max="95" step="1" value="5"><input id="cutoff" type="range" min="0" max="100" step="1"></div>
+</div>
+<div class="fields materials">
+<label>Grid<select id="grid"><option value="hex">Hexagonal</option><option value="square">Square</option></select></label>
+<label>Solder mask<select id="mask"><option value="green">Green</option><option value="red">Red</option><option value="yellow">Yellow</option><option value="blue">Blue</option><option value="white">White</option><option value="black">Black</option><option value="purple">Purple</option></select></label>
+<label>Outer copper<select id="copper"><option value="1">1 oz</option><option value="2">2 oz</option></select></label>
+</div>
+<p class="note" id="maskSpec"></p>
+<label><input id="invert" type="checkbox"> Print light areas</label>
+<div class="actions"><button id="download" disabled>Download SVG</button><button id="downloadPng" disabled>Download PNG</button></div>
+</aside>
+<section aria-label="Preview">
+<strong>Print preview</strong>
+<div id="viewport"><canvas id="preview" aria-label="Halftone dot pattern"></canvas></div>
+<footer><p id="stats"></p><div id="status" role="status"></div></footer>
+</section>
+</div></main>
+<script defer src="./halftone.js"></script>
+<script defer src="./app.js"></script>
+</body></html>
+
