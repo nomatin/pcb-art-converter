@@ -189,4 +189,4 @@ $('downloadPng').addEventListener('click',() => {
     else $('status').textContent = 'Could not create the PNG.';
   },'image/png');
 });
-load('./assets/sample.png');
+load(sampleImageUrl);
